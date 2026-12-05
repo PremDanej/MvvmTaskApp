@@ -33,10 +33,12 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.merp.jet.mvvm.task.app.viewmodel.TaskViewModel
+import com.merp.jet.mvvm.task.app.viewmodel.TaskViewModelFactory
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TaskScreen(viewModel: TaskViewModel = viewModel(factory = TaskViewModel.Factory)) {
+fun TaskScreen(viewModel: TaskViewModel) {
+
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     var taskTitle by remember { mutableStateOf("") }

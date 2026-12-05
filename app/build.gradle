@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -52,8 +53,18 @@ dependencies {
     debugImplementation libs.androidx.compose.ui.test.manifest
     debugImplementation libs.androidx.compose.ui.tooling
 
-    // External dependencies
+    // ViewModel and lifecycle
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.1")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.11.1")
+
+    // Coroutines
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
+
+    def roomVersion = "2.8.5"
+
+    // Room
+    implementation("androidx.room:room-runtime:$roomVersion")
+
+    // Room compiler
+    ksp("androidx.room:room-compiler:$roomVersion")
 }

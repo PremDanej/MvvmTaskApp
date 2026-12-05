@@ -1,56 +1,84 @@
-# Android Jetpack Compose – MVVM Architecture Tutorial (Basic)
+# Android Jetpack Compose – MVVM Architecture Tutorial (ROOM)
 
-The goal is not just to make an application work. It's to understand:
+Previously, Build Task Manager application and used an in-memory MutableList to store tasks. The problem was that all tasks disappeared when the application process was killed.
 
-1. What MVVM architecture is.
-2. Why we use MVVM in Android development.
-3. How Model, View, and ViewModel communicate.
-4. How to manage UI state using `StateFlow`.
-5. How to separate business logic from UI code.
-6. How data flows through the application.
+This time, I integrated Room Database so tasks remain saved even after closing and reopening the application.
 
-Let's build a simple Android application using **Kotlin + Jetpack Compose + MVVM Architecture** from
-scratch.
+### What's new?
 
-We'll build a small **Task Manager application** where users can:
+1. Room Database.
+2. Entity.
+3. DAO (Data Access Object).
+4. Database class.
+5. Repository integration.
+6. Kotlin Flow.
+7. Coroutines and viewModelScope.
+8. Reactive UI updates.
 
-- Add a task.
-- Display a list of tasks.
-- Mark a task as completed.
-- Delete a task.
-  We'll initially store tasks in memory, so you can focus on understanding MVVM without database
-  complexity.
+### Old architecture.
 
-### Understand MVVM architecture.
-
-MVVM stands for:
-
-- M – Model: Represents application data and data-related operations.
-- V – View: Represents the UI (Jetpack Compose screens).
-- VM – ViewModel: Handles UI-related business logic and exposes UI state.
+Previous:
 
 ![Architecture](assets/architecture.png)
 
-### Understand complete workflow
+Now:
 
-This is the most important part of learning MVVM.
+![UpdatedArchitecture](assets/updated_architecture.png)
 
-Let's understand what happens when you add a task.
 
-![Workflow](assets/workflow.png)
+### Adding External Dependencies
 
-### Workflow for other operations
+In version catalog libs
 
-| User action   | View             | ViewModel    | Repository   |
-|---------------|------------------|--------------|--------------|
-| Add Task      | addTask()        | addTask()    | addTask()    |
-| Complete Task | toggleTask()     | toggleTask() | toggleTask() |
-| Delete Task   | deleteTask()     | deleteTask() | deleteTask() |
-| Display Task  | Observable state | Load tasks   | getTasks()   |
+```toml
+ksp = { id = "com.google.devtools.ksp", version = "2.3.12" }
+```
 
-The key principle is:
+In app-level `build.gradle.kts.`
 
-`View → ViewModel → Repository → ViewModel → View`
+``` kotlin
+plugin {
+    alias(libs.plugins.ksp)
+}
+```
 
-The ViewModel controls the flow of data between the UI and the data layer.
+```kotlin
+dependencies {
+
+    val roomVersion = "2.8.5"
+
+    // Room
+    implementation("androidx.room:room-runtime:$roomVersion")
+
+    // Room compiler
+    ksp("androidx.room:room-compiler:$roomVersion")
+
+    // ViewModel and lifecycle
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.4")
+    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.9.4")
+
+    // Coroutines
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
+}
+```
+
+### Previous architecture
+
+`View → ViewModel → Repository → In memory List`
+
+### New architecture
+
+`View → ViewModel → Repository → DAO → Room Database`
+
+### Changed from previous application (Basic-mvvm)
+
+| Basic Privious MVVM              | MVVM With ROOM                  |
+|----------------------------------|---------------------------------|
+| Mutable List                     | Room Database                   |
+| Synchronous repo                 | Suspend repo operations         |
+| List                             | Flow                            |
+| Manual state refresh             | Automatic database obseravation |
+| In-memory storage                | Persistent storage              |
+| Data disappears after app killed | Data remains saved              |
+
 

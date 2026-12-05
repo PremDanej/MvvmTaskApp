@@ -1,39 +1,29 @@
 package com.merp.jet.mvvm.task.app.data.repository
 
+import com.merp.jet.mvvm.task.app.data.dao.TaskDao
 import com.merp.jet.mvvm.task.app.data.model.Task
+import kotlinx.coroutines.flow.Flow
 
-class TaskRepository {
+class TaskRepository(
+    private val taskDao: TaskDao,
+) {
 
-    private val tasks = mutableListOf<Task>()
+    // Observe all task
+    val allTasks: Flow<List<Task>> = taskDao.getAllTasks()
 
-    private var nextId = 1
-
-    fun getTasks(): List<Task> {
-        return tasks.toList()
+    // Add task
+    suspend fun addTask(title: String) {
+        val task = Task(title = title.trim())
+        taskDao.addTask(task)
     }
 
-    fun addTask(title: String): List<Task> {
-        val task = Task(nextId++, title)
-        tasks.add(task)
-        return getTasks()
+    // Toggle task
+    suspend fun toggleTask(id: Int) {
+        taskDao.toggleTask(taskId = id)
     }
 
-    // To change task status - Completed and Not.
-    fun toggleTask(id: Int): List<Task> {
-        val index = tasks.indexOfFirst { it.id == id }
-
-        // The copy() function creates a new object with the updated property without modifying the original object.
-        if(index != -1){
-            val task = tasks[index]
-            tasks[index] = task.copy(isCompleted = !task.isCompleted)
-        }
-        return  getTasks()
+    suspend fun deleteTask(id: Int) {
+        taskDao.deleteTask(taskId = id)
     }
-
-    fun deleteTask(id: Int): List<Task> {
-        tasks.removeAll { it.id == id }
-        return getTasks()
-    }
-
 }
 

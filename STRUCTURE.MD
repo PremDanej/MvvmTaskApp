@@ -5,6 +5,12 @@ com.example.mvvmtaskapp/
 │   ├── model/
 │   │   └── Task.kt
 │   │
+│   ├── dao/
+│   │   └── TaskDao.kt
+│   │
+│   ├── database/
+│   │   └── TaskDatabase.kt
+│   │
 │   └── repository/
 │       └── TaskRepository.kt
 │
