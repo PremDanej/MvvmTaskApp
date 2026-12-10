@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -91,10 +93,21 @@ fun CounterScreen(viewModel: CounterViewModel = viewModel()) {
 
         OutlinedButton(
             onClick = { viewModel.reset() },
-            enabled =  !state.isLoading,
+            enabled = !state.isLoading,
             modifier = Modifier.fillMaxWidth()
         ) {
             Text("Reset")
+        }
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        if (state.isLoading) {
+            CircularProgressIndicator(modifier = Modifier.height(50.dp).align(Alignment.CenterHorizontally))
+        }
+        else {
+            Box(
+                modifier = Modifier.height(50.dp)
+            )
         }
     }
 }
