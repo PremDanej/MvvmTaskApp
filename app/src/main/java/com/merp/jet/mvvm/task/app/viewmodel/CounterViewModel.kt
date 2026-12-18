@@ -4,13 +4,16 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.merp.jet.mvvm.task.app.model.CounterUIState
 import com.merp.jet.mvvm.task.app.repository.CounterRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class CounterViewModel(
-    private val counterRepository: CounterRepository = CounterRepository(),
+@HiltViewModel
+class CounterViewModel @Inject constructor(
+    private val counterRepository: CounterRepository,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(CounterUIState(isLoading = true))
@@ -36,17 +39,7 @@ class CounterViewModel(
         }
     }
 
-    fun increment() {
-        val incrementCounter = _uiState.value.counter + 1
-        syncCount(incrementCounter)
-    }
-
-    fun decrement() {
-        val decrementCounter = _uiState.value.counter - 1
-        syncCount(decrementCounter)
-    }
-
-    fun reset() {
-        syncCount(0)
-    }
+    fun increment() = syncCount(_uiState.value.counter + 1)
+    fun decrement() = syncCount(_uiState.value.counter - 1)
+    fun reset() = syncCount(0)
 }
