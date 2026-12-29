@@ -74,4 +74,13 @@ dependencies {
     implementation("com.google.dagger:hilt-android:$hiltVersion")
     ksp("com.google.dagger:hilt-android-compiler:$hiltVersion")
     implementation("androidx.hilt:hilt-navigation-compose:1.4.0")
+
+    // Retrofit
+    implementation("com.squareup.retrofit2:retrofit:3.0.0")
+
+    // JSON converter
+    implementation("com.squareup.retrofit2:converter-gson:3.0.0")
+
+    // Logging Interceptor
+    implementation("com.squareup.okhttp3:logging-interceptor:5.5.1")
 }
